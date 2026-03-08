@@ -1,0 +1,87 @@
+===============================================================
+YAMLQuery v1.0.0 - Cheat Sheet
+===============================================================
+Built by ATLAS | Team Brain | Metaphy LLC | MIT License
+Zero dependencies | Python 3.7+
+===============================================================
+
+COMMANDS:
+  get <file> <path>           Extract value by path
+  filter <file> <conds>       Filter lists by conditions
+  search <file> <pattern>     Search keys/values (regex)
+  keys <file> [path]          List keys
+  stats <file> [path]         Numeric statistics
+  pretty <file>               Pretty-print with colors
+  validate <file>             Check YAML syntax
+  json <file>                 Convert to JSON
+  count <file> [path]         Count elements
+  version                     Show version
+
+PATH SYNTAX:
+  key                         Simple key
+  key.sub                     Nested key
+  key[0]                      Array index (0-based)
+  key[-1]                     Last element
+  key[*]                      All elements (wildcard)
+  key[*].sub                  Sub-key from each element
+
+FILTER OPERATORS:
+  =    Equals               role=admin
+  !=   Not equals            status!=inactive
+  >    Greater than          age>30
+  <    Less than             price<100
+  >=   Greater or equal      score>=90
+  <=   Less or equal         priority<=3
+  ~    Contains              name~alice
+  ^    Starts with           email^admin
+  $    Ends with             file$.yaml
+
+OUTPUT FORMATS (--format / -f):
+  yaml    YAML output (default)
+  json    JSON output
+  table   Table format (for lists of dicts)
+  plain   Plain text
+  count   Element count only
+
+GLOBAL OPTIONS:
+  --format, -f FORMAT    Output format
+  --no-color             Disable colors
+  --doc, -d N            Document index (multi-doc)
+
+EXIT CODES:
+  0    Success / data found
+  1    No match / empty result
+  2    Error / invalid input
+
+QUICK EXAMPLES:
+  yamlquery get config.yaml services.web.image
+  yamlquery filter users.yaml "role=admin" --path users
+  yamlquery search config.yaml port
+  yamlquery keys docker-compose.yaml services
+  yamlquery stats scores.yaml values
+  yamlquery pretty config.yaml
+  yamlquery validate manifest.yaml
+  yamlquery json config.yaml | jq .services
+  yamlquery count users.yaml users
+  cat config.yaml | yamlquery get - version
+
+STDIN SUPPORT:
+  Use "-" as file argument to read from stdin:
+  echo "key: value" | yamlquery get - key
+  curl -s url | yamlquery search - pattern
+  kubectl get deploy -o yaml | yamlquery get - spec.replicas
+
+MULTI-DOCUMENT:
+  yamlquery get k8s.yaml kind           # First doc
+  yamlquery get k8s.yaml kind --doc 1   # Second doc
+  yamlquery validate multi.yaml         # Shows doc count
+
+PYTHON API:
+  from yamlquery import YAMLParser, YAMLPathEvaluator
+  docs = YAMLParser.parse(open("file.yaml").read())
+  val = YAMLPathEvaluator.evaluate(docs[0], "path.to.key")
+
+===============================================================
+Part of the Data Query Trilogy:
+  JSONQuery | CSVQuery | YAMLQuery
+===============================================================

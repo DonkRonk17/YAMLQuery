@@ -1,0 +1,15 @@
+# YAMLQuery
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+*.egg
+.eggs/
+*.tmp
+*.bak
+test_data.yaml
+test_users.yaml
+test_k8s.yaml
